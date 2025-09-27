@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Section - Track My To Do</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+    header { background: #ff9800; color: white; padding: 20px; text-align: center; font-size: 1.5rem; font-weight: bold; }
+    .container { display: flex; justify-content: center; margin-top: 30px; gap: 20px; flex-wrap: wrap; }
+    .card {
+      background: white; padding: 20px; border-radius: 12px; width: 270px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.3s; cursor: pointer;
+      text-align: center;
+    }
+    .card:hover { transform: scale(1.05); background: #fff3e0; }
+    .card h2 { margin: 0 0 10px; font-size: 1.2rem; }
+
+    /* Modal Styles */
+    .modal {
+      display: none; position: fixed; z-index: 1000; left: 0; top: 0; 
+      width: 100%; height: 100%; background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: white; padding: 20px; border-radius: 12px; width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-align: center;
+    }
+    .modal-content h2 { margin-bottom: 10px; }
+    textarea {
+      width: 100%; height: 100px; margin-top: 10px; padding: 8px;
+      border: 1px solid #ccc; border-radius: 6px; resize: none;
+    }
+    button {
+      margin-top: 10px; padding: 8px 12px; background: #ff9800; color: white;
+      border: none; border-radius: 6px; cursor: pointer;
+    }
+    button:hover { background: #e68900; }
+    .close-btn {
+      background: #f44336; margin-left: 10px;
+    }
+    .saved-data {
+      margin-top: 10px; font-size: 0.9rem; color: #333;
+      background: #f1f1f1; padding: 6px; border-radius: 6px; text-align: left;
+      max-height: 120px; overflow-y: auto;
+    }
+    .back { display: block; margin: 20px auto; text-align: center; }
+    .back a { text-decoration: none; color: white; background: #007bff; padding: 10px 20px; border-radius: 8px; }
+    .back a:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <header>🎒 Kids Section</header>
+
+  <div class="container">
+    <div class="card" onclick="openModal('books')"><h2>📚 Books</h2></div>
+    <div class="card" onclick="openModal('stationery')"><h2>📝 Stationery</h2></div>
+    <div class="card" onclick="openModal('sports')"><h2>⚽ Sports</h2></div>
+    <div class="card" onclick="openModal('syllabus')"><h2>📖 Syllabus</h2></div>
+    <div class="card" onclick="openModal('homework')"><h2>📑 Homework</h2></div>
+    <div class="card" onclick="openModal('result')"><h2>📊 Result</h2></div>
+    <div class="card" onclick="openModal('exam')"><h2>📝 Exam</h2></div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <textarea id="modalInput" placeholder="Type here..."></textarea>
+      <div>
+        <button onclick="saveData()">Save</button>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalData" class="saved-data"></div>
+    </div>
+  </div>
+
+  <div class="back">
+    <a href="main.html">⬅ Back to Main Page</a>
+  </div>
+
+  <script>
+    let currentSection = "";
+
+    // Open Modal
+    function openModal(section) {
+      currentSection = section;
+      document.getElementById("modalTitle").innerText = section.toUpperCase();
+      document.getElementById("modalInput").value = "";
+      
+      // Load old data from localStorage
+      let saved = JSON.parse(localStorage.getItem(section)) || [];
+      displayData(saved);
+
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    // Close Modal
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    // Save Data
+    function saveData() {
+      let input = document.getElementById("modalInput").value.trim();
+      if (input !== "") {
+        let saved = JSON.parse(localStorage.getItem(currentSection)) || [];
+        saved.push(input);
+        localStorage.setItem(currentSection, JSON.stringify(saved));
+        displayData(saved);
+        document.getElementById("modalInput").value = "";
+      }
+    }
+
+    // Show Saved Data
+    function displayData(data) {
+      let container = document.getElementById("modalData");
+      container.innerHTML = "";
+      data.forEach((item, index) => {
+        container.innerHTML += `<div>• ${item}</div>`;
+      });
+    }
+
+    // Close when clicking outside modal
+    window.onclick = function(event) {
+      if (event.target == document.getElementById("modal")) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

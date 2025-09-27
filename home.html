@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track My To Do</title>
+  <style>
+    /* Google Font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #a5f3fc, #d8b4fe);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 950px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px 35px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, #14b8a6, #3b82f6, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 25px;
+    }
+    .input-section {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    input, select, button {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 5px rgba(59,130,246,0.4);
+    }
+    button {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .back-btn {
+      background: #6b7280;
+      margin-bottom: 15px;
+    }
+    .back-btn:hover {
+      background: #374151;
+    }
+    .search-bar {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .search-bar input {
+      width: 65%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    tr:hover {
+      background: #f9fafb;
+      transition: 0.2s;
+    }
+    .action-btn {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      margin: 2px;
+      font-size: 0.85rem;
+      transition: 0.25s;
+    }
+    .delete-btn {
+      background: #ef4444;
+    }
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+    .edit-btn {
+      background: #14b8a6;
+    }
+    .edit-btn:hover {
+      background: #0f766e;
+    }
+
+    /* Row coloring by status */
+    .status-Available {
+      background: #d1fae5;
+    }
+    .status-Finished {
+      background: #fecaca;
+    }
+    .status-Required {
+      background: #fef9c3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✅ Track My To Do</h1>
+
+    <!-- Back Button -->
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Search item...">
+    </div>
+    
+    <!-- Input Fields -->
+    <div class="input-section">
+      <input type="text" id="itemName" placeholder="Item Name" required>
+      <input type="number" id="itemAmount" placeholder="Amount" required>
+      <div>
+        <input type="number" id="itemQuantityValue" placeholder="Quantity">
+        <select id="itemQuantityUnit">
+          <option value="kg">Kg</option>
+          <option value="g">Gram</option>
+          <option value="l">Liter</option>
+          <option value="ml">Milliliter</option>
+        </select>
+      </div>
+      <select id="itemStatus" required onchange="toggleDateInput()">
+        <option value="">-- Select Item Status --</option>
+        <option value="Available">Available</option>
+        <option value="Finished">Finished</option>
+        <option value="Required">When is it required?</option>
+      </select>
+      <input type="date" id="requiredDate" style="display:none;">
+      <button id="addItemBtn">Add Item</button>
+      <button id="updateItemBtn" style="display:none;">Update Item</button>
+    </div>
+
+    <!-- Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Amount</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const itemInput = document.getElementById("itemName");
+    const amountInput = document.getElementById("itemAmount");
+    const quantityValueInput = document.getElementById("itemQuantityValue");
+    const quantityUnitInput = document.getElementById("itemQuantityUnit");
+    const statusInput = document.getElementById("itemStatus");
+    const requiredDateInput = document.getElementById("requiredDate");
+    const addBtn = document.getElementById("addItemBtn");
+    const updateBtn = document.getElementById("updateItemBtn");
+    const tableBody = document.getElementById("inventoryTable");
+    const searchInput = document.getElementById("searchInput");
+
+    let items = JSON.parse(localStorage.getItem("inventory")) || [];
+    let editIndex = null;
+
+    function goBack() {
+      window.history.back(); // Goes to previous page
+    }
+
+    function toggleDateInput() {
+      if (statusInput.value === "Required") {
+        requiredDateInput.style.display = "inline-block";
+      } else {
+        requiredDateInput.style.display = "none";
+        requiredDateInput.value = "";
+      }
+    }
+
+    function renderItems(filter="") {
+      tableBody.innerHTML = "";
+      items.forEach((item, index) => {
+        if (filter && !item.name.toLowerCase().includes(filter.toLowerCase())) return;
+
+        let row = `<tr class="status-${item.status}">
+          <td>${item.name}</td>
+          <td>${item.amount}</td>
+          <td>${item.quantityValue} ${item.quantityUnit}</td>
+          <td>${item.status}${item.requiredDate ? " (Till " + item.requiredDate + ")" : ""}</td>
+          <td>
+            <button class="action-btn edit-btn" onclick="editItem(${index})">Edit</button>
+            <button class="action-btn delete-btn" onclick="deleteItem(${index})">Delete</button>
+          </td>
+        </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    function addItem() {
+      const name = itemInput.value.trim();
+      const amount = amountInput.value.trim();
+      const quantityValue = quantityValueInput.value.trim();
+      const quantityUnit = quantityUnitInput.value;
+      const status = statusInput.value;
+      const requiredDate = requiredDateInput.value;
+
+      if (!name || !amount) {
+        alert("Please enter item name and amount!");
+        return;
+      }
+
+      items.push({ name, amount, quantityValue, quantityUnit, status, requiredDate });
+      localStorage.setItem("inventory", JSON.stringify(items));
+      renderItems();
+      clearForm();
+    }
+
+    function editItem(index) {
+      editIndex = index;
+      const item = items[index];
+      itemInput.value = item.name;
+      amountInput.value = item.amount;
+      quantityValueInput.value = item.quantityValue;
+      quantityUnitInput.value = item.quantityUnit;
+      statusInput.value = item.status;
+
+      if (item.status === "Required") {
+        requiredDateInput.style.display = "inline-block";
+        requiredDateInput.value = item.requiredDate;
+      } else {
+        requiredDateInput.style.display = "none";
+      }
+
+      addBtn.style.display = "none";
+      updateBtn.style.display = "inline-block";
+    }
+
+    function updateItem() {
+      if (editIndex === null) return;
+
+      items[editIndex] = {
+        name: itemInput.value.trim(),
+        amount: amountInput.value.trim(),
+        quantityValue: quantityValueInput.value.trim(),
+        quantityUnit: quantityUnitInput.value,
+        status: statusInput.value,
+        requiredDate: requiredDateInput.value
+      };
+
+      localStorage.setItem("inventory", JSON.stringify(items));
+      renderItems();
+      clearForm();
+
+      addBtn.style.display = "inline-block";
+      updateBtn.style.display = "none";
+      editIndex = null;
+    }
+
+    function deleteItem(index) {
+      if(confirm("Are you sure you want to delete this item?")) {
+        items.splice(index, 1);
+        localStorage.setItem("inventory", JSON.stringify(items));
+        renderItems();
+      }
+    }
+
+    function clearForm() {
+      itemInput.value = "";
+      amountInput.value = "";
+      quantityValueInput.value = "";
+      quantityUnitInput.value = "kg";
+      statusInput.value = "";
+      requiredDateInput.style.display = "none";
+      requiredDateInput.value = "";
+    }
+
+    addBtn.addEventListener("click", addItem);
+    updateBtn.addEventListener("click", updateItem);
+
+    searchInput.addEventListener("input", () => {
+      renderItems(searchInput.value);
+    });
+
+    renderItems();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track My To Do</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=60") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      background: rgba(0,0,0,0.6);
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 50px;
+    }
+
+    .section {
+      width: 250px;
+      height: 250px;
+      border-radius: 16px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .section:hover {
+      transform: scale(1.05);
+    }
+
+    .section span {
+      background: rgba(0,0,0,0.5);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    /* Section images */
+    .home {
+      background-image: url("https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=800&q=60");
+    }
+    .kids {
+      background-image: url("https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=800&q=60");
+    }
+    .office {
+      background-image: url("https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=800&q=60");
+    }
+  </style>
+</head>
+<body>
+
+  <header>📋 Track My To Do</header>
+
+  <div class="container">
+    <a href="home.html" class="section home"><span>🏡 Home</span></a>
+    <a href="kids.html" class="section kids"><span>🎒 Kids</span></a>
+    <a href="office.html" class="section office"><span>💼 Office</span></a>
+  </div>
+
+</body>
+</html>

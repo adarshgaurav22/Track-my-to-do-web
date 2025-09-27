@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Vaishnavi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(270deg, #6dd5ed, #2193b0, #cc2b5e, #753a88);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    @keyframes gradientBG {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    .logo-header { text-align: center; margin-bottom: 20px; color: white; }
+    .logo-header img { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 10px; }
+    .logo-header h1 { margin: 0; font-size: 28px; font-weight: bold; letter-spacing: 2px; }
+    .login-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; color: #333; }
+    input {
+      width: 100%; padding: 12px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
+    }
+    button {
+      width: 100%; padding: 12px; margin-top: 15px;
+      background: #007bff; color: white; border: none;
+      border-radius: 8px; font-size: 1rem; cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #0056b3; }
+    .error { color: red; margin-top: 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <!-- Website Name + Logo -->
+  <div class="logo-header">
+    <img src="https://img.icons8.com/fluency/96/000000/todo-list.png" alt="Logo">
+    <h1>Vaishnavi</h1>
+  </div>
+
+  <div class="login-container">
+    <h2>🔐 Login to Track My To Do</h2>
+    <input type="text" id="username" placeholder="Enter Username" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+    <button onclick="login()">Login</button>
+    <p class="error" id="error-msg"></p>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+
+      if (user === "" || pass === "") {
+        errorMsg.textContent = "⚠️ Please enter both Username and Password!";
+        return;
+      }
+
+      const validUser = "Adarsh";
+      const validPass = "080904";
+
+      if (user === validUser && pass === validPass) {
+        window.location.href = "main.html";
+      } else {
+        errorMsg.textContent = "❌ Invalid Username or Password!";
+      }
+    }
+  </script>
+</body>
+</html>

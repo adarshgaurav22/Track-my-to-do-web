@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Work - Track My To Do</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+    header { background: #673ab7; color: white; padding: 20px; text-align: center; font-size: 1.5rem; font-weight: bold; }
+
+    .container { display: flex; flex-direction: column; align-items: center; margin: 20px; }
+
+    /* Table style like Excel */
+    table {
+      width: 90%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    table th {
+      background: #673ab7;
+      color: white;
+    }
+
+    /* Input form */
+    .form-container {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 400px;
+    }
+    .form-container input, .form-container button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .form-container button {
+      background: #673ab7;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .form-container button:hover {
+      background: #45248a;
+    }
+
+    .back { display: block; margin: 20px auto; text-align: center; }
+    .back a { text-decoration: none; color: white; background: #007bff; padding: 10px 20px; border-radius: 8px; }
+    .back a:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <header>💼 Office Work</header>
+
+  <div class="container">
+    <!-- Data Entry Form -->
+    <div class="form-container">
+      <h3>Add Employee Data</h3>
+      <form id="employeeForm">
+        <input type="text" id="empName" placeholder="Employee Name" required>
+        <input type="text" id="empTask" placeholder="Task / Work Done" required>
+        <input type="date" id="empDate" required>
+        <button type="submit">Add Record</button>
+      </form>
+    </div>
+
+    <!-- Excel-like Table -->
+    <table id="employeeTable">
+      <thead>
+        <tr>
+          <th>Employee Name</th>
+          <th>Task / Work</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data will appear here -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="back">
+    <a href="main.html">⬅ Back to Main Page</a>
+  </div>
+
+  <script>
+    // Script to add rows dynamically
+    const form = document.getElementById("employeeForm");
+    const table = document.getElementById("employeeTable").getElementsByTagName("tbody")[0];
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById("empName").value;
+      const task = document.getElementById("empTask").value;
+      const date = document.getElementById("empDate").value;
+
+      // Insert row
+      const newRow = table.insertRow();
+      newRow.insertCell(0).innerText = name;
+      newRow.insertCell(1).innerText = task;
+      newRow.insertCell(2).innerText = date;
+
+      // Reset form
+      form.reset();
+    });
+  </script>
+</body>
+</html>

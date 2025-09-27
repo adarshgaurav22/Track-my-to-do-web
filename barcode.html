@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode Generator - Track My To Do</title>
+  <!-- JsBarcode library -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      padding: 20px; 
+      text-align: center; 
+      background: #f5f5f5;
+    }
+    input, button { 
+      padding: 10px; 
+      margin: 10px; 
+      font-size: 16px; 
+    }
+    svg { 
+      margin-top: 20px; 
+    }
+  </style>
+</head>
+<body>
+  <h2>Generate Barcode</h2>
+  <input type="text" id="codeInput" placeholder="Enter number or text">
+  <button onclick="generateBarcode()">Generate</button>
+
+  <div>
+    <svg id="barcode"></svg>
+  </div>
+
+  <script>
+    function generateBarcode() {
+      const code = document.getElementById("codeInput").value;
+      if(code.trim() === "") {
+        alert("Please enter a value!");
+        return;
+      }
+
+      JsBarcode("#barcode", code, {
+        format: "CODE128",  // You can also try CODE39, EAN13
+        width: 2,
+        height: 50,
+        displayValue: true
+      });
+    }
+  </script>
+</body>
+</html>

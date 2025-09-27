@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan to Open Track My To Do</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px;
+      text-align: center;
+      background: #f0f8ff;
+      min-height: 100vh;
+    }
+    h2 { margin-bottom: 20px; }
+    #qrcode { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Scan this QR code to open Track My To Do</h2>
+  <div id="qrcode"></div>
+
+  <script>
+    // Replace this with your public website URL (must start with http:// or https://)
+    var websiteURL = "https://your-public-link.com"; 
+    var websiteURL = "https://your-public-link.com";
+    var websiteURL = "https://mytrackmytodo.netlify.app";
+
+    var qrcode = new QRCode(document.getElementById("qrcode"), {
+      text: websiteURL,
+      width: 200,
+      height: 200,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
